@@ -48,7 +48,7 @@ PROJECTS = [
        ('Náš tím viedol jeden z workshopov a na medzikultúrnych večeroch, kde každá krajina predstavila svoje jedlo, hudbu a tradície, pripravil slovenský večer. Myšlienku si berieme domov na východné Slovensko: upratovanie, ktoré sa skončí malou módnou prehliadkou z toho, čo vyzbierame. Videá a návrhy vytvorené počas týždňa s pomocou umelej inteligencie nesú posolstvo ďalej.',
         'Our team led one of the workshops and hosted a Slovak night at the intercultural evenings, where every country shared its food, music and traditions. We are taking the idea home to eastern Slovakia: a clean-up that ends with a small catwalk of outfits made from what we collect. The videos and AI-assisted designs made during the week carry the message further.')),
     ],
-    photos=[f'photo-{n:02d}.jpg' for n in range(1, 24)], cover=22,   # the group with the Stop Fast Fashion banner
+    photos=[f'photo-{n:02d}.jpg' for n in range(1, 24)], cover=14,   # the coastal path by the sea (owner, 10 December 2026: not the group photo with the EU sign)
     chapter_photos=[[1, 2, 3, 4], list(range(5, 14)), list(range(14, 24)), []],   # clean-up, outfits, catwalk; the last chapter has none
     infopack=None, drive=None,   # no links (owner, 10 December 2026)
   ),
