@@ -32,7 +32,7 @@
     mh_cap: 'Sharing circle · ReToy',
     proj_label: 'Erasmus+ projects', proj_all: 'All projects and photos', proj_title: 'Our activities.',
     proj_p: 'Erasmus+ exchanges are one part of what we do. For a week they bring together young people from across Europe, who come home with ideas for their own community.',
-    tag_demo: 'Democracy', tag_eco: 'Environment', tag_rights: 'Human rights', tag_next: 'Next call',
+    tag_demo: 'Democracy', tag_eco: 'Environment', tag_rights: 'Human rights', tag_cult: 'Intercultural learning', tag_next: 'Next call',
     p1_place: 'Orahovica, Croatia', p2_place: 'Rymanów, Poland', p3_place: 'Košice, Slovakia', p5_place: 'Stara Zagora, Bulgaria',
     next_t: 'Your exchange could be here.', next_p: 'No call is open at the moment. We announce new ones on Instagram.',
     join_label: 'How to join', join_title: 'The trail to your first exchange.', step: 'Step',

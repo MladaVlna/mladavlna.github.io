@@ -122,6 +122,16 @@ Test switches on that address:
 - **Info packs:** only Populism 101 has one. The other four (CTRL + ALT + RIGHTS, Smart & Sustainable, The Masters of Puppets, ReToy) were deleted from the repository on 16 November 2026 at the owner's request, together with the links to them on the old project pages in `Projekty/`; they remain in git history (owner, 16 November 2026).
 - The language choice now carries from page to page within a visit (`sessionStorage`), opening in Slovak by default.
 
+## A Taste of Europe (9 December 2026)
+
+- **A project where Mladá Vlna was a partner** (it sent the Slovak team): an Erasmus+ training course for youth workers hosted by IYAC Bulgaria in Stara Zagora, 10–18 August 2026. Text and the 16 photos come from the host's page, https://iyacbulgaria.com/atasteofeurope.html (the owner built that site and approved using it). The originals are in `Projekty/ATasteOfEurope/`.
+- **New options in `tools/build-projects.py`:** `kind` overrides "Erasmus+ youth exchange" under the title; `who=None` leaves out the Participants fact (the numbers are not known for this one); Greece has a flag (`gr`).
+- **Venue:** Youtopia, Stara Zagora (owner, 9 December 2026).
+- **Homepage:** the grid shows the five newest projects, so A Taste of Europe came in first and CTRL + ALT + RIGHTS left the homepage (it is still on the projects list).
+- **Build fixes:** the script now runs on Python 3.10 (one nested f-string needed 3.12), and it finds original photos in `OLD/Projekty/` when they are not in `Projekty/` (the "backup of old website" commit moved most of them there).
+- **Broken links fixed:** the backup commit had moved files the new site still links to into `OLD/`. Copies are back where the pages link to them (the copies in `OLD/` stay): `images/logos/logo_small.png` (the tab icon on every page), `images/logos/logo.png` (the printer's fallback), the three PDFs in `Documents/` (About us) and `Projekty/Populism101/Infopack.pdf`.
+- **Link checker fixed for Windows:** `tools/check-links.py` built paths with backslashes there, so it stopped at the homepage. It now crawls all 10 pages and reported no problems on 9 December 2026.
+
 ## About page (16 November 2026)
 
 - `about/index.html`, built by `tools/build-projects.py` (`about()`, texts in `TEAM`, `ABOUT_FOCUS`, `ABOUT_VALUES`, `ABOUT_TEXT`): who we are, what we do (the three focus areas plus Erasmus+), how we work, the team, and the association's details. "About" in every top bar now opens it (it used to scroll to the mission).

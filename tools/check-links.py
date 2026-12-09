@@ -1,7 +1,7 @@
 # Checks the new design for broken links. Run from the repository root: python3 tools/check-links.py
 # Starting at index.html it follows every page link and checks that every link, script, stylesheet and
 # image exists, every #section link has its section, and no link leads to an old page outside the new design.
-import os, re, sys, html
+import os, posixpath, re, sys, html
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse, unquote
 SITE_URL = 'https://mladavlna.github.io/'
@@ -38,9 +38,9 @@ while queue:
             external.add(v)
             continue
         if u.scheme in ('mailto','tel','data','javascript'): continue
-        target = os.path.normpath(os.path.join(os.path.dirname(rel), unquote(u.path))) if u.path else rel
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(u.path))) if u.path else rel
         if not os.path.exists(os.path.join(ROOT,target)): problems.append((rel,'missing',v)); continue
-        if os.path.isdir(os.path.join(ROOT,target)): target=os.path.join(target,'index.html')
+        if os.path.isdir(os.path.join(ROOT,target)): target=posixpath.join(target,"index.html")
         if target.endswith('.html'):
             if target not in NEW and tag=='a': problems.append((rel,'leads to a page outside the new design',v))
             elif target in NEW: queue.append(target)
@@ -56,7 +56,7 @@ for f in ('home2.css', 'pages.css'):                       # the new design's st
     for m in re.finditer(r'url\(["\']?([^)"\'#]+)', txt):
         v=m.group(1)
         if v.startswith(('data:','http')): continue
-        t=os.path.normpath(os.path.join('css',v))
+        t=posixpath.normpath(posixpath.join("css",v))
         if not os.path.exists(os.path.join(ROOT,t)): problems.append((f'css/{f}','missing',v))
 print('pages crawled:', len(seen)); print('\n'.join(sorted(seen)))
 print('unreached new pages:', sorted(NEW-seen))

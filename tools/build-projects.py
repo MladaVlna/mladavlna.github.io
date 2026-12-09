@@ -12,9 +12,45 @@ SITE = os.path.dirname(HERE)                 # the repository root: the site its
 ROOT = SITE                                  # Projekty/ and Documents/ are there too
 OUT = os.path.join(SITE, 'projects')
 
+def original(folder, name):
+    # An original photo: in Projekty/, or in OLD/Projekty/ where the "backup of old website" commit moved most of them.
+    path = os.path.join(ROOT, 'Projekty', folder, name)
+    return path if os.path.exists(path) else os.path.join(ROOT, 'OLD', 'Projekty', folder, name)
+
 # ---------------------------------------------------------------------------------------------------------
 # The projects, newest first. Each text is (Slovak, English).
 PROJECTS = [
+  dict(
+    # Mladá Vlna was a partner and sent the Slovak team. Text and photos from the host's project page
+    # (IYAC Bulgaria, https://iyacbulgaria.com/atasteofeurope.html), given by the owner on 9 December 2026.
+    # The participant numbers are not known, so the Participants fact is left out (owner, 9 December 2026).
+    slug='a-taste-of-europe', title='A Taste of Europe', folder='ATasteOfEurope',
+    kind=('Tréningový kurz Erasmus+ pre pracovníkov s mládežou', 'Erasmus+ training course for youth workers'),
+    tags=[('Medzikultúrne učenie', 'Intercultural learning'), ('Práca s mládežou', 'Youth work')],
+    dates=('10.–18. augusta 2026', '10–18 August 2026'), short=('08/2026', '08/2026'),
+    place=('Stara Zagora, Bulharsko', 'Stara Zagora, Bulgaria'),
+    countries=(['Bulharsko', 'Rumunsko', 'Poľsko', 'Slovensko', 'Grécko'], ['Bulgaria', 'Romania', 'Poland', 'Slovakia', 'Greece']),
+    who=None,
+    venue=('Youtopia, Stara Zagora', 'Youtopia, Stara Zagora'), venue_url='https://www.youtopiariverside.com/gallery/',
+    lead=('Týždeň v Starej Zagore u IYAC Bulgaria pre pracovníkov s mládežou z piatich krajín: ako cez spoločné varenie učiť mladých o iných kultúrach. Slovenský tím vyslala Mladá Vlna.',
+          'A week in Stara Zagora, hosted by IYAC Bulgaria, for youth workers from five countries: how cooking together can teach young people about other cultures. Mladá Vlna sent the Slovak team.'),
+    story=[
+      (('Jedlo ako okno do krajiny', 'Food as a window onto a country'),
+       ('Myšlienka bola jednoduchá: jedlo prezradí veľa o histórii, hodnotách a každodennom živote krajiny a spoločné varenie je praktický a inkluzívny spôsob, ako robiť s mladými medzikultúrne aktivity. Každý národný tím pripravil menu a metodiku workshopu podľa spoločnej šablóny, so zoznamom surovín a nákupov. V kuchyni sa skupina rozdelila do zmiešaných tímov, ktoré sa striedali na varných stanovištiach, takže každý varil každé jedlo.',
+        'The idea was simple: a country\'s food says a lot about its history, values and everyday life, and cooking together is a practical, inclusive way to run intercultural activities with young people. Each national team planned a menu and a workshop method on a shared template, with ingredient and shopping lists. In the kitchen the group split into mixed teams that rotated between cooking stations, so everyone cooked every dish.')),
+      (('Slovenský deň', 'The Slovak day'),
+       ('Štvrtý deň viedol workshop náš tím. Na stanovištiach v medzinárodných tímoch skupina pripravila kuracie prsia zapečené s marhuľou, syrom a ryžou, uhorkový šalát, vyprážaný syr s hranolčekmi a tatárskou omáčkou ako vegetariánsku možnosť a smotanovú tortu. Večer pokračoval slovenskými tancami, piesňami a hrami a ďalšie ráno sa začalo zhrnutím, čo si z nášho workshopu všetci odniesli.',
+        'Our team led the workshop on the fourth day. At stations in international teams, the group made chicken breast baked with apricot, cheese and rice, cucumber salad, fried cheese with fries and tartar sauce as the vegetarian option, and smotanová torta, a sour cream cake. The evening went on with Slovak dances, songs and games, and the next morning began with a review of what everyone had learned in our workshop.')),
+      (('Päť kuchýň za jeden týždeň', 'Five cuisines in one week'),
+       ('Každý workshop sa začal prezentáciou o kultúre a histórii krajiny. Grécky tím otvoril sériu gyrosom, krevetami saganaki a tzatziki a gréckym večerom s tancami a piesňami, poľský tím pokračoval boršom, ručne robenými pirohmi a koláčmi, rumunský plnenými paprikami ardei umpluți, jahodovou penou, koláčmi so syrom a čerešňami a baklažánovými šalátmi a domáci taratorom, kebapčetami a kompótom. Medzi kuchyňami sme spoznávali Starú Zagoru: múzeá, rímske fórum a rozhovory s miestnymi.',
+        'Each workshop opened with a presentation on the country\'s culture and history. The Greek team started with gyros, shrimp saganaki and tzatziki and a Greek evening of dances and songs; the Polish team followed with borscht, handmade pierogi and cakes; the Romanian team with ardei umpluți (stuffed peppers), strawberry mousse, pies with cheese and cherries and eggplant salads; and the hosts with tarator, kebapche and kompot. Between the kitchens we got to know Stara Zagora: its museums, the Roman forum and conversations with local people.')),
+      (('Príručka, ktorá zostane', 'A guide that stays'),
+       ('Z menu a metodík všetkých tímov vznikol hlavný výsledok projektu, Príručka varenia pre pracovníkov s mládežou: metodiky workshopov, menu a zoznamy surovín a nákupov, pripravené pre ďalších facilitátorov. Vedenie workshopu pre medzinárodnú skupinu dalo každému tímu skutočnú prax vo facilitácii a všetci odchádzali s overenou metódou, ktorú môžu použiť s mladými doma.',
+        'The menus and methods of every team grew into the project\'s main result, a Guide on Cooking for Youth Workers: workshop methodologies, menus, and ingredient and shopping lists, ready for other facilitators. Leading a workshop for an international group gave each team real facilitation practice, and everyone left with a tested method to use with young people at home.')),
+    ],
+    photos=[f'photo-{n}.jpg' for n in range(1, 17)], cover=0,
+    infopack=None, drive=None,
+  ),
   dict(
     slug='populism-101', title='Populism 101', folder='Populism101',
     tags=[('Demokracia', 'Democracy')],
@@ -202,12 +238,11 @@ e = html.escape
 # ---------------------------------------------------------------------------------------------------------
 # Photos: upright (EXIF), large 1800 px for the viewer, 900 px for the page.
 def make_photos(p):
-    src_dir = os.path.join(ROOT, 'Projekty', p['folder'])
     out_dir = os.path.join(SITE, 'img', 'projects', p['slug'])
     os.makedirs(out_dir, exist_ok=True)
     result = []
     for i, name in enumerate(p['photos'], 1):
-        src = os.path.join(src_dir, name)
+        src = original(p['folder'], name)
         big, small = os.path.join(out_dir, f'{i:02d}.webp'), os.path.join(out_dir, f'{i:02d}-sm.webp')
         if not (os.path.exists(small) and os.path.getmtime(small) > os.path.getmtime(src)):
             im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
@@ -378,9 +413,12 @@ FLAGS = {
         + '<path d="M7.6 4.3l0.5-1.4 0.9 0.9 0.7-1.3 0.7 1.3 0.9-0.9 0.5 1.4Z" fill="#e7b416"/>',   # the crown sets it apart from Slovakia
   'tr': '<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#e30a17"/>'
         + f'<polygon points="{_star(16.6, 10, 2.05, rot=180)}" fill="#fff"/>',
+  'gr': _stripes(['#0d5eaf', '#fff'] * 4 + ['#0d5eaf'])                  # nine stripes, a white cross in a blue square
+        + '<rect width="11.11" height="11.11" fill="#0d5eaf"/>'
+        + '<path d="M4.44 0h2.22v11.11h-2.22Z M0 4.44h11.11v2.22h-11.11Z" fill="#fff"/>',
 }
 FLAG_CODE = {'Slovakia': 'sk', 'Poland': 'pl', 'Hungary': 'hu', 'Romania': 'ro', 'Bulgaria': 'bg', 'Croatia': 'hr',
-             'the Netherlands': 'nl', 'Netherlands': 'nl', 'Serbia': 'rs', 'Turkey': 'tr'}
+             'the Netherlands': 'nl', 'Netherlands': 'nl', 'Serbia': 'rs', 'Turkey': 'tr', 'Greece': 'gr'}
 
 def flags_html(en, p):
     c_sk, c_en = p['countries']
@@ -393,12 +431,14 @@ def flags_html(en, p):
 
 def facts(en, p, prefix=''):
     venue = f'<a href="{e(p["venue_url"])}" target="_blank" rel="noopener noreferrer" {t(en, "fv", p["venue"])}</a>'
+    who = ''   # optional: left out when the numbers are not known
+    if p.get('who'):
+        who = f'            <div><dt {t(en, "f_who", UI["f_who"])}</dt><dd {t(en, "fw", p["who"])}</dd></div>\n'
     return f'''<dl class="facts">
             <div><dt {t(en, "f_dates", UI["f_dates"])}</dt><dd {t(en, "fd", p["dates"])}</dd></div>
             <div><dt {t(en, "f_place", UI["f_place"])}</dt><dd {t(en, "fp", p["place"])}</dd></div>
             <div><dt {t(en, "f_countries", UI["f_countries"])}</dt><dd>{flags_html(en, p)}</dd></div>
-            <div><dt {t(en, "f_who", UI["f_who"])}</dt><dd {t(en, "fw", p["who"])}</dd></div>
-            <div><dt {t(en, "f_venue", UI["f_venue"])}</dt><dd>{venue}</dd></div>
+{who}            <div><dt {t(en, "f_venue", UI["f_venue"])}</dt><dd>{venue}</dd></div>
           </dl>'''
 
 # ---------------------------------------------------------------------------------------------------------
@@ -423,6 +463,9 @@ def project_page(i, p, photos):
     if p.get('infopack'):
         mats += f'<a class="link" href="../Projekty/{e(p["folder"])}/{e(p["infopack"])}" target="_blank" rel="noopener"><span {t(en, "infopack", UI["infopack"])}</span> <span aria-hidden="true">↗</span></a>'
 
+    # Built here rather than nested in the page's f-string, so the script also runs on Python 3.10/3.11.
+    mats_block = f'        <div class="materials">\n          {mats}\n        </div>\n' if mats else ''
+
     def nav_link(q, cls, label_key):
         qp = make_photos(q)[q['cover']]
         return f'<a class="{cls}" href="{q["slug"]}.html"><img src="{qp["small"]}" alt="" loading="lazy"><span><small {t(en, label_key, UI[label_key])}</small><strong>{e(q["title"])}</strong></span></a>'
@@ -436,7 +479,7 @@ def project_page(i, p, photos):
       <img src="{cover["big"]}" alt="" fetchpriority="high">
       <div class="pcover__copy">
         <a class="crumb" href="index.html"><span aria-hidden="true">←</span> <span {t(en, "all", UI["all"])}</span></a>
-        <p class="label label--light" style="margin-bottom:14px"><span {t(en, "kind", UI["kind"])}</span></p>
+        <p class="label label--light" style="margin-bottom:14px"><span {t(en, "kind", p.get("kind") or UI["kind"])}</span></p>
         <h1>{title}</h1>
         <p class="pmeta"><span {t(en, "md", p["dates"])}</span><span {t(en, "mp", p["place"])}</span></p>
         <div class="tags">{tags}</div>
@@ -462,10 +505,7 @@ def project_page(i, p, photos):
         <div class="photos{" photos--few" if n <= 4 else ""}">
 {thumbs}
         </div>
-{f'''        <div class="materials">
-          {mats}
-        </div>
-''' if mats else ''}      </div>
+{mats_block}      </div>
     </section>
 
     <section class="section paper paper--deep pstory">
@@ -495,7 +535,7 @@ def project_page(i, p, photos):
   </dialog>'''
     en['lb_close'], en['lb_prev'], en['lb_next'] = UI['lb_close'][1], UI['lb_prev'][1], UI['lb_next'][1]
     desc = p['lead'][0]
-    shot = share_image(os.path.join(ROOT, 'Projekty', p['folder'], p['photos'][p['cover']]), p['slug'])
+    shot = share_image(original(p['folder'], p['photos'][p['cover']]), p['slug'])
     page = head(p['title'], desc, path=f"projects/{p['slug']}.html", image=shot, alt=p['title']) + body + foot(en, '\n  <script src="../js/gallery.js" defer></script>').replace('  </main>\n', '  </main>\n' + lightbox + '\n', 1)
     with open(os.path.join(OUT, p['slug'] + '.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
@@ -548,7 +588,7 @@ def overview(all_photos):
       </div>
     </section>
 '''
-    shot = share_image(os.path.join(ROOT, 'Projekty', 'Retoy', PROJECTS[[q['slug'] for q in PROJECTS].index('retoy')]['photos'][1]), 'projects')
+    shot = share_image(original('Retoy', PROJECTS[[q['slug'] for q in PROJECTS].index('retoy')]['photos'][1]), 'projects')
     page = head('Projekty', 'Mládežnícke výmeny Erasmus+, na ktorých sa zúčastnili mladí z Mladej Vlny.', path='projects/index.html', image=shot, alt='Účastníci výmeny ReToy v Košiciach') + body + foot(en)
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
@@ -754,7 +794,7 @@ def about():
     </section>
 """
     os.makedirs(os.path.join(SITE, 'about'), exist_ok=True)
-    shot = share_image(os.path.join(ROOT, 'Projekty', 'Retoy', PROJECTS[[q['slug'] for q in PROJECTS].index('retoy')]['photos'][17]), 'about')   # the sharing circle
+    shot = share_image(original('Retoy', PROJECTS[[q['slug'] for q in PROJECTS].index('retoy')]['photos'][17]), 'about')   # the sharing circle
     page = head('O nás', 'Mladá Vlna je mládežnícke občianske združenie z Prešova, ktoré pomáha mladým byť aktívni vo vlastnej komunite.', '../projects/index.html', path='about/index.html', image=shot, alt='Mladí ľudia sedia v kruhu a rozprávajú sa') + body + foot(en)
     with open(os.path.join(SITE, 'about', 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
