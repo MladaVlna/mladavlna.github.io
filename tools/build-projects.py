@@ -21,6 +21,37 @@ def original(folder, name):
 # The projects, newest first. Each text is (Slovak, English).
 PROJECTS = [
   dict(
+    # Mladá Vlna was a partner and sent the Slovak team. Facts from the info pack and the Erasmus+ application
+    # (host: T.T.K.S. Waves of Change Ltd., Cyprus), checked with the owner on 10 December 2026: it took place in
+    # Paphos (not Perivolia/Larnaca as first planned), the catwalk and photo exhibition were on the Paphos seafront.
+    # Photos from the owner, in story order: clean-up, making the outfits, the catwalk.
+    slug='mediterranean-catwalk', title='Mediterranean Catwalk', folder='MediterraneanCatwalk',
+    tags=[('Ekológia', 'Environment'), ('Digitálne zručnosti', 'Digital skills')],
+    dates=('15.–23. septembra 2026', '15–23 September 2026'), short=('09/2026', '09/2026'),
+    place=('Pafos, Cyprus', 'Paphos, Cyprus'),
+    countries=(['Cyprus', 'Rumunsko', 'Poľsko', 'Slovensko'], ['Cyprus', 'Romania', 'Poland', 'Slovakia']),
+    who=('6 účastníkov a 1 vedúci skupiny z každej krajiny, vo veku 18–30 rokov', '6 participants and 1 group leader from each country, aged 18–30'),
+    venue=('Sunny Hill Hotel Apartments, Pafos', 'Sunny Hill Hotel Apartments, Paphos'), venue_url='https://sunnyhillhotelapartments.com',
+    lead=('Týždeň v Pafose u Waves of Change o rýchlej móde: z odpadu, ktorý sme vyzbierali pri mori, sme vyrobili oblečenie a predviedli ho na prehliadke na pobrežnej promenáde. Slovenský tím vyslala Mladá Vlna.',
+          'A week in Paphos, hosted by Waves of Change, about fast fashion: we turned rubbish collected by the sea into outfits and showed them on a catwalk along the seafront. Mladá Vlna sent the Slovak team.'),
+    story=[
+      (('Najprv upratať', 'Clean-up first'),
+       ('Týždeň sa začal vonku. V medzinárodných tímoch sme upratovali okraje ciest a zarastené plochy okolo Pafosu a plnili jedno vrece za druhým plastmi, plechovkami a starým textilom. Potom sme všetko roztriedili: z toho, čo sme vyzbierali, vznikalo všetko, čo prišlo potom.',
+        'The week began outdoors. In international teams we cleaned up roadsides and overgrown patches around Paphos, filling bag after bag with plastic, cans and old textiles. Then we sorted the lot: what we collected became the material for everything that followed.')),
+      (('Oblečenie z odpadu', 'Outfits from rubbish'),
+       ('Workshopy o rýchlej móde, textilnom odpade a obehovej ekonomike sa rýchlo zmenili na prácu rukami. Tímy strihali, lepili a šili oblečenie z igelitových tašiek, obalov a starých látok. Popri nožniciach sme používali nástroje umelej inteligencie, napríklad Midjourney, na návrhy a vizuály a vo virtuálnej realite sme sa ocitli vo svete, v ktorom rýchla móda zašla priďaleko.',
+        'Workshops on fast fashion, textile waste and the circular economy soon turned into work with our hands. Teams cut, taped and sewed outfits from plastic bags, packaging and old fabric. Alongside the scissors we used AI tools such as Midjourney for designs and visuals, and virtual reality put us inside a world where fast fashion has gone too far.')),
+      (('Prehliadka pri mori', 'A catwalk by the sea'),
+       ('Na konci týždňa sme svoje výtvory predviedli na pobrežnej promenáde v Pafose, s transparentmi „Stop fast fashion“, „Buy less, wear more“ a „Keep Cyprus clean“. Spolu s prehliadkou sme vystavili aj fotografie outfitov a toho, ako vznikali.',
+        'At the end of the week we wore our creations along the seafront promenade in Paphos, with banners saying “Stop fast fashion”, “Buy less, wear more” and “Keep Cyprus clean”. Alongside the catwalk we showed photos of the outfits and how they were made.')),
+      (('Štyri krajiny a cesta domov', 'Four countries, and the way home'),
+       ('Náš tím viedol jeden z workshopov a na medzikultúrnych večeroch, kde každá krajina predstavila svoje jedlo, hudbu a tradície, pripravil slovenský večer. Myšlienku si berieme domov na východné Slovensko: upratovanie, ktoré sa skončí malou módnou prehliadkou z toho, čo vyzbierame. Videá a návrhy vytvorené počas týždňa s pomocou umelej inteligencie nesú posolstvo ďalej.',
+        'Our team led one of the workshops and hosted a Slovak night at the intercultural evenings, where every country shared its food, music and traditions. We are taking the idea home to eastern Slovakia: a clean-up that ends with a small catwalk of outfits made from what we collect. The videos and AI-assisted designs made during the week carry the message further.')),
+    ],
+    photos=[f'photo-{n:02d}.jpg' for n in range(1, 24)], cover=22,   # the group with the Stop Fast Fashion banner
+    infopack=None, drive=None,   # no links (owner, 10 December 2026)
+  ),
+  dict(
     # Mladá Vlna was a partner and sent the Slovak team. Text and photos from the host's project page
     # (IYAC Bulgaria, https://iyacbulgaria.com/atasteofeurope.html), given by the owner on 9 December 2026.
     # The participant numbers are not known, so the Participants fact is left out (owner, 9 December 2026).
@@ -416,9 +447,13 @@ FLAGS = {
   'gr': _stripes(['#0d5eaf', '#fff'] * 4 + ['#0d5eaf'])                  # nine stripes, a white cross in a blue square
         + '<rect width="11.11" height="11.11" fill="#0d5eaf"/>'
         + '<path d="M4.44 0h2.22v11.11h-2.22Z M0 4.44h11.11v2.22h-11.11Z" fill="#fff"/>',
+  'cy': '<rect width="30" height="20" fill="#fff"/>'                     # the copper island over two olive branches
+        + '<path d="M6.5 9.6 L9 8.4 L12.5 7.6 L15.5 6.4 L19 5.6 L22.5 4.2 L24 3.6 L23.2 5 L21.4 6.2 L20.6 8 L18.6 9.6 L15.6 10.4 L12.4 10.6 L9.4 10.6 Z" fill="#d57800"/>'
+        + '<path d="M10.5 13.4 Q12.5 15.6 14.6 15.2 M19.5 13.4 Q17.5 15.6 15.4 15.2" fill="none" stroke="#4e5b31" stroke-width="0.9" stroke-linecap="round"/>'
+        + '<path d="M11.4 14.2 l-0.9 0.7 M12.6 14.9 l-0.6 0.9 M18.6 14.2 l0.9 0.7 M17.4 14.9 l0.6 0.9" stroke="#4e5b31" stroke-width="0.7" stroke-linecap="round"/>',
 }
 FLAG_CODE = {'Slovakia': 'sk', 'Poland': 'pl', 'Hungary': 'hu', 'Romania': 'ro', 'Bulgaria': 'bg', 'Croatia': 'hr',
-             'the Netherlands': 'nl', 'Netherlands': 'nl', 'Serbia': 'rs', 'Turkey': 'tr', 'Greece': 'gr'}
+             'the Netherlands': 'nl', 'Netherlands': 'nl', 'Serbia': 'rs', 'Turkey': 'tr', 'Greece': 'gr', 'Cyprus': 'cy'}
 
 def flags_html(en, p):
     c_sk, c_en = p['countries']

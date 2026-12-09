@@ -122,6 +122,13 @@ Test switches on that address:
 - **Info packs:** only Populism 101 has one. The other four (CTRL + ALT + RIGHTS, Smart & Sustainable, The Masters of Puppets, ReToy) were deleted from the repository on 16 November 2026 at the owner's request, together with the links to them on the old project pages in `Projekty/`; they remain in git history (owner, 16 November 2026).
 - The language choice now carries from page to page within a visit (`sessionStorage`), opening in Slovak by default.
 
+## Mediterranean Catwalk (10 December 2026)
+
+- **A youth exchange where Mladá Vlna was a partner** (it sent the Slovak team), hosted by Waves of Change (T.T.K.S. Waves of Change Ltd., Cyprus) in Paphos, 15–23 September 2026: fast fashion, a clean-up, outfits made from the rubbish (with AI design tools and VR), and a catwalk with a photo exhibition on the Paphos seafront. Text written from the info pack and the Erasmus+ application, checked with the owner: it took place in Paphos (the application planned Perivolia near Larnaca), the Slovak team led a workshop (not to be named) and hosted a Slovak night, and plans a clean-up with a mini catwalk at home. No info pack or Drive link on the page (owner).
+- **Photos:** 23 from the owner, in `Projekty/MediterraneanCatwalk/` as `photo-01` to `photo-23` in story order (clean-up, making the outfits, the catwalk); the cover is the last one (the group with the Stop Fast Fashion banner).
+- **Cyprus flag** added (`cy`). The homepage grid now starts with Mediterranean Catwalk, and ReToy left the homepage (still on the projects list).
+- **Still to add:** Community Solutions Lab.
+
 ## A Taste of Europe (9 December 2026)
 
 - **A project where Mladá Vlna was a partner** (it sent the Slovak team): an Erasmus+ training course for youth workers hosted by IYAC Bulgaria in Stara Zagora, 10–18 August 2026. Text and the 16 photos come from the host's page, https://iyacbulgaria.com/atasteofeurope.html (the owner built that site and approved using it). The originals are in `Projekty/ATasteOfEurope/`.
