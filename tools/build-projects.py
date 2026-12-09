@@ -32,8 +32,8 @@ PROJECTS = [
     countries=(['Cyprus', 'Rumunsko', 'Poľsko', 'Slovensko'], ['Cyprus', 'Romania', 'Poland', 'Slovakia']),
     who=('6 účastníkov a 1 vedúci skupiny z každej krajiny, vo veku 18–30 rokov', '6 participants and 1 group leader from each country, aged 18–30'),
     venue=('Sunny Hill Hotel Apartments, Pafos', 'Sunny Hill Hotel Apartments, Paphos'), venue_url='https://sunnyhillhotelapartments.com',
-    lead=('Týždeň v Pafose u Waves of Change o rýchlej móde: z odpadu, ktorý sme vyzbierali pri mori, sme vyrobili oblečenie a predviedli ho na prehliadke na pobrežnej promenáde. Slovenský tím vyslala Mladá Vlna.',
-          'A week in Paphos, hosted by Waves of Change, about fast fashion: we turned rubbish collected by the sea into outfits and showed them on a catwalk along the seafront. Mladá Vlna sent the Slovak team.'),
+    lead=('Odpadky okolo Pafosu sme pozbierali a predviedli ich na sebe na promenáde pri mori. Týždeň s Waves of Change o tom, čo po sebe necháva rýchla móda. Slovenský tím vyslala Mladá Vlna.',
+          'We picked up Paphos\'s litter and wore it down the seafront. A week with Waves of Change about what fast fashion leaves behind. Mladá Vlna sent the Slovak team.'),
     story=[
       (('Najprv upratať', 'Clean-up first'),
        ('Týždeň sa začal vonku. V medzinárodných tímoch sme upratovali okraje ciest a zarastené plochy okolo Pafosu a plnili jedno vrece za druhým plastmi, plechovkami a starým textilom. Potom sme všetko roztriedili: z toho, čo sme vyzbierali, vznikalo všetko, čo prišlo potom.',
