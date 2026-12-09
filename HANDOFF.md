@@ -129,6 +129,12 @@ Test switches on that address:
 - **Cyprus flag** added (`cy`). The homepage grid now starts with Mediterranean Catwalk, and ReToy left the homepage (still on the projects list).
 - **Still to add:** Community Solutions Lab.
 
+## Project page layout (10 December 2026)
+
+- **Story beside its photos (owner: the text was too far down the page):** the separate photo gallery and the "How it went" block at the bottom are gone. Each chapter now sits beside its own photos: on wide screens the text stays in view while its photos scroll past, and on phones the text comes first, then its photos. A project's `chapter_photos` (photo numbers per chapter, 1-based) chooses which photos go with which chapter; without it the photos are shared out in order. Photos not in any chapter go under "More photos" at the end. Only Mediterranean Catwalk has its own `chapter_photos` so far; the others share their photos out in order and could be matched more closely.
+- **The photo viewer** (`js/gallery.js`) steps through the photos of all chapters in page order.
+- **Covers:** a deeper shade and stronger text shadows so the title reads on bright photos; the tag bubbles were removed from the covers (they stay on the projects list).
+
 ## A Taste of Europe (9 December 2026)
 
 - **A project where Mladá Vlna was a partner** (it sent the Slovak team): an Erasmus+ training course for youth workers hosted by IYAC Bulgaria in Stara Zagora, 10–18 August 2026. Text and the 16 photos come from the host's page, https://iyacbulgaria.com/atasteofeurope.html (the owner built that site and approved using it). The originals are in `Projekty/ATasteOfEurope/`.

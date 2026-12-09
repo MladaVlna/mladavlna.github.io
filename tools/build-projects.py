@@ -49,6 +49,7 @@ PROJECTS = [
         'Our team led one of the workshops and hosted a Slovak night at the intercultural evenings, where every country shared its food, music and traditions. We are taking the idea home to eastern Slovakia: a clean-up that ends with a small catwalk of outfits made from what we collect. The videos and AI-assisted designs made during the week carry the message further.')),
     ],
     photos=[f'photo-{n:02d}.jpg' for n in range(1, 24)], cover=22,   # the group with the Stop Fast Fashion banner
+    chapter_photos=[[1, 2, 3, 4], list(range(5, 14)), list(range(14, 24)), []],   # clean-up, outfits, catwalk; the last chapter has none
     infopack=None, drive=None,   # no links (owner, 10 December 2026)
   ),
   dict(
@@ -244,7 +245,7 @@ UI = {
   'all': ('Všetky projekty', 'All projects'),
   'f_dates': ('Termín', 'Dates'), 'f_place': ('Miesto', 'Place'), 'f_countries': ('Krajiny', 'Countries'),
   'f_who': ('Účastníci', 'Participants'), 'f_venue': ('Ubytovanie', 'Venue'),
-  'photos': ('Fotky', 'Photos'),
+  'photos': ('Fotky', 'Photos'), 'more_photos': ('Ďalšie fotky', 'More photos'),
   'story_label': ('Ako to prebiehalo', 'How it went'),
   'materials': ('Všetky materiály projektu', 'All materials of the project'),
   'infopack': ('Infopack (PDF)', 'Info pack (PDF)'),
@@ -485,12 +486,34 @@ def project_page(i, p, photos):
     n = len(photos)
     pc_sk, pc_en = plural_photos(n)
     en['pcount'] = pc_en
-    thumbs = '\n'.join(
-        f'            <a href="{ph["big"]}" data-full="{ph["big"]}"><img src="{ph["small"]}" alt="{e(p["title"])}, {k}/{n}" width="{ph["w"]}" height="{ph["h"]}" loading="{"eager" if k <= 3 else "lazy"}" decoding="async"></a>'
-        for k, ph in enumerate(photos, 1))
-    chapters = '\n'.join(
-        f'''            <article class="reveal"><h3 {t(en, f"c{j}t", ch[0])}</h3><p {t(en, f"c{j}p", ch[1])}</p></article>'''
-        for j, ch in enumerate(p['story']))
+    def thumb(k):                                                  # k: the photo's number, 1-based
+        ph = photos[k - 1]
+        return (f'            <a href="{ph["big"]}" data-full="{ph["big"]}"><img src="{ph["small"]}" alt="{e(p["title"])}, {k}/{n}" '
+                f'width="{ph["w"]}" height="{ph["h"]}" loading="{"eager" if k <= 2 else "lazy"}" decoding="async"></a>')
+    # Each chapter of the story sits beside its photos (owner, 10 December 2026: the text was too far down the page).
+    # `chapter_photos` names them per chapter (1-based); without it the photos are shared out in order.
+    groups = p.get('chapter_photos')
+    if groups is None:
+        m = len(p['story'])
+        groups = [list(range(1 + j * n // m, 1 + (j + 1) * n // m)) for j in range(m)]
+    rest = [k for k in range(1, n + 1) if not any(k in g for g in groups)]
+    blocks = []
+    for j, ch in enumerate(p['story']):
+        g = groups[j] if j < len(groups) else []
+        pics = ''
+        if g:
+            one = ' photos--one' if len(g) == 1 else ''
+            pics = f'\n          <div class="photos{one}">\n' + '\n'.join(thumb(k) for k in g) + '\n          </div>'
+        cls = 'pchapter' if g else 'pchapter pchapter--text'
+        blocks.append(f'        <article class="{cls}">\n'
+                      f'          <div class="pchapter__text reveal"><span class="pchapter__num" aria-hidden="true">{j + 1:02d}</span>'
+                      f'<h3 {t(en, f"c{j}t", ch[0])}</h3><p {t(en, f"c{j}p", ch[1])}</p></div>{pics}\n'
+                      f'        </article>')
+    chapters = '\n'.join(blocks)
+    more = ''
+    if rest:
+        more = (f'        <div class="pmore">\n          <p class="label"><span {t(en, "more_photos", UI["more_photos"])}</span></p>\n'
+                f'          <div class="photos">\n' + '\n'.join(thumb(k) for k in rest) + '\n          </div>\n        </div>\n')
     mats = ''
     if p.get('drive'):
         mats += f'<a class="btn btn--dark" href="{e(p["drive"])}" target="_blank" rel="noopener noreferrer"><span {t(en, "materials", UI["materials"])}</span><span class="btn__arrow" aria-hidden="true">↗</span></a>\n          '
@@ -529,28 +552,14 @@ def project_page(i, p, photos):
       </div>
     </section>
 
-    <section class="paper pgallery" aria-labelledby="photos-title">
+    <section class="paper pstory" aria-labelledby="story-title">
       <div class="wrap">
-        <div class="pgallery__head">
-          <p class="label" id="photos-title"><span {t(en, "photos", UI["photos"])}</span></p>
+        <div class="pstory__head">
+          <p class="label" id="story-title"><span {t(en, "story_label", UI["story_label"])}</span></p>
           <span class="pgallery__count" data-i18n="pcount">{e(pc_sk)}</span>
         </div>
-        <div class="photos{" photos--few" if n <= 4 else ""}">
-{thumbs}
-        </div>
-{mats_block}      </div>
-    </section>
-
-    <section class="section paper paper--deep pstory">
-      <div class="wrap pstory__grid">
-        <div>
-          <p class="label"><span {t(en, "story_label", UI["story_label"])}</span></p>
-          <h2>{e(p["title"])}</h2>
-        </div>
-        <div class="chapters">
 {chapters}
-        </div>
-      </div>
+{more}{mats_block}      </div>
     </section>
 
     <div class="paper pnext-wrap">{pnext}</div>

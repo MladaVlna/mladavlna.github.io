@@ -2,11 +2,11 @@
 // sideways swipe move between photos; Escape, the close button or a click beside the photo close it.
 // Without JavaScript every thumbnail is still a plain link to the large photo.
 (function () {
-  var grid = document.querySelector('.photos');
+  // The photos sit in several grids, one per chapter of the story; the viewer steps through all of them in page order.
   var box = document.querySelector('.lightbox');
-  if (!grid || !box || typeof box.showModal !== 'function') return;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.photos [data-full]'));
+  if (!links.length || !box || typeof box.showModal !== 'function') return;
 
-  var links = Array.prototype.slice.call(grid.querySelectorAll('[data-full]'));
   var img = box.querySelector('img'), count = box.querySelector('.lightbox__count');
   var index = 0, opener = null;
 
