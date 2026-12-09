@@ -482,7 +482,6 @@ def project_page(i, p, photos):
     prev_p, next_p = PROJECTS[i - 1] if i > 0 else None, PROJECTS[i + 1] if i + 1 < len(PROJECTS) else None
     cover = photos[p['cover']]
     title = p['title'] + (f'<span class="soft">: {e(p["subtitle"])}</span>' if p.get('subtitle') else '')
-    tags = ''.join(f'<span {t(en, f"tag{j}", tg)}</span>' for j, tg in enumerate(p['tags']))
     n = len(photos)
     pc_sk, pc_en = plural_photos(n)
     en['pcount'] = pc_en
@@ -517,7 +516,6 @@ def project_page(i, p, photos):
         <p class="label label--light" style="margin-bottom:14px"><span {t(en, "kind", p.get("kind") or UI["kind"])}</span></p>
         <h1>{title}</h1>
         <p class="pmeta"><span {t(en, "md", p["dates"])}</span><span {t(en, "mp", p["place"])}</span></p>
-        <div class="tags">{tags}</div>
       </div>
     </section>
 

@@ -4,18 +4,16 @@
 /* ---------- cover photo ---------- */
 .pcover { position: relative; height: 92vh; height: 92svh; min-height: 460px; overflow: hidden; color: #fff; background: var(--forest); }
 .pcover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pcover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 14, 18, 0.85) 0%, rgba(5, 14, 18, 0.45) 45%, transparent 70%), linear-gradient(180deg, rgba(5, 14, 18, 0.45) 0%, transparent 22%); }
+.pcover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 14, 18, 0.92) 0%, rgba(5, 14, 18, 0.72) 35%, rgba(5, 14, 18, 0.3) 62%, transparent 82%), linear-gradient(90deg, rgba(5, 14, 18, 0.5) 0%, transparent 65%), linear-gradient(180deg, rgba(5, 14, 18, 0.55) 0%, transparent 24%); }   /* deeper shade so the title stays readable on bright photos (owner, 10 December 2026) */
 .pcover__copy { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(36px, 8vh, 80px); max-width: 1100px; }
-.crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; text-decoration: none; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
+.crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; text-decoration: none; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 14px rgba(0, 0, 0, 0.6); }
 .crumb:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Over a photo the small labels are white with a soft shadow, so they read on bright pictures too. */
-.pcover .label { color: #fff; opacity: 0.9; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
-.pcover h1 { text-shadow: 0 10px 34px rgba(0, 0, 0, 0.35); }
+.pcover .label { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 14px rgba(0, 0, 0, 0.6); }
+.pcover h1 { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 10px 34px rgba(0, 0, 0, 0.5); }
 .pcover h1 { font-size: clamp(2.5rem, min(7.4vw, 11vh), 6.4rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
-.pmeta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; font-size: clamp(0.98rem, 1.3vw, 1.15rem); color: #e8f0f2; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4); }
+.pmeta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; font-size: clamp(0.98rem, 1.3vw, 1.15rem); color: #fff; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 14px rgba(0, 0, 0, 0.55); }
 .pmeta span + span::before { content: "·"; margin-right: 22px; color: var(--accent-light); }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tags span { padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 /* ---------- lead and facts ---------- */
 .pintro { padding: clamp(60px, 8vw, 110px) 0 clamp(40px, 5vw, 70px); }
